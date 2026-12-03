@@ -21,7 +21,7 @@ cp apps/blog/.env.example apps/blog/.env.development
 ```
 
 Use the pnpm version in the root `package.json` (`packageManager`) to install dependencies. The project pins Node.js through `devEngines.runtime`.
-pnpm installs only package versions published at least 24 hours ago (`minimumReleaseAge` in `pnpm-workspace.yaml`).
+pnpm resolves each dependency to a version published at least 24 hours ago (`minimumReleaseAge` in `pnpm-workspace.yaml`). If no such version matches, a non-interactive install fails. An interactive approval or a `minimumReleaseAgeExclude` entry permits a newer release.
 When your Node.js version differs, pnpm downloads the project runtime. Your global Node.js installation stays unchanged.
 
 Install dependencies:
