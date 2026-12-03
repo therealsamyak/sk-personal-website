@@ -17,21 +17,21 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0-beta.5",
-    "@astrojs/react": "^7.1.8",
-    "@emdash-cms/cloudflare": "1.5.0",
-    "@emdash-cms/plugin-forms": "^0.2.13",
-    "astro": "^7.4.11",
-    "emdash": "1.5.0",
+    "@astrojs/cloudflare": "15.0.0-beta.6",
+    "@astrojs/react": "^7.1.9",
+    "@emdash-cms/cloudflare": "1.7.0",
+    "@emdash-cms/plugin-forms": "^0.2.15",
+    "astro": "^7.4.14",
+    "emdash": "1.7.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261113.1",
-    "cf": "1.0.0-beta.31",
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "cf": "catalog:",
     "typescript": "^6.0.3",
-    "wrangler": "^4.162.0"
+    "wrangler": "catalog:"
   },
   "portless": {
     "name": "blog",
