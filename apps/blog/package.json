@@ -29,9 +29,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261201.1",
-    "cf": "1.0.0-rc.7",
+    "cf": "catalog:",
     "typescript": "^6.0.3",
-    "wrangler": "^4.170.0"
+    "wrangler": "catalog:"
   },
   "portless": {
     "name": "blog",
