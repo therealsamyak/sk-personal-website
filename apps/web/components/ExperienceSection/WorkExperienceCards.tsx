@@ -2,7 +2,7 @@ const workExperiences = [
   {
     company: "US Department of the Treasury",
     division: "Treasury Common Services Center (TCSC)",
-    title: "AI Engineer",
+    title: "Agentic Harness Engineer + FDE",
     dates: "June 2026 - Present",
     highlights: ["Working on a variety of technical projects and modernization efforts."],
   },
