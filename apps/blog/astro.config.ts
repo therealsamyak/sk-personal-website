@@ -8,8 +8,10 @@ import emdash from "emdash/astro"
 // Configure the Astro blog with EmDash and Cloudflare.
 export default defineConfig({
   output: "server",
+  build: { assets: "writing/_astro" },
   adapter: cloudflare({ imageService: { build: "compile", runtime: "cloudflare-binding" } }),
   image: {
+    endpoint: { route: "/writing/_image", entrypoint: undefined },
     layout: "constrained",
     responsiveStyles: true,
   },

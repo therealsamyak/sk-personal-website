@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { PrivacyPolicyView } from "./PrivacyPolicyView"
 
 export const metadata: Metadata = {
-  title: "Privacy - SK",
+  title: "Privacy",
 }
 
 export default function PrivacyPolicyPage() {

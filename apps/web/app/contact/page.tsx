@@ -1,11 +1,12 @@
-import type { Metadata } from "next"
-import { ContactSection } from "@/components/ContactSection"
+import { ContactForm } from "@/components/ContactForm"
 
-export const metadata: Metadata = {
-  title: "Contact | Samyak Kakatur",
-  description: "Get in touch with me.",
+export const metadata = { title: "Contact" }
+
+export default function ContactPage() {
+  return (
+    <section className="contact">
+      <h1>Get in touch</h1>
+      <ContactForm />
+    </section>
+  )
 }
-
-const ContactPage = () => <ContactSection />
-
-export default ContactPage

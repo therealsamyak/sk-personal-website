@@ -1,0 +1,240 @@
+:root {
+  --bg: #fcfcfc;
+  --fg: #171717;
+  --muted: #737373;
+  --faint: #a3a3a3;
+  --rule: #ececec;
+  --code-bg: #f3f3f3;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0e0e0e;
+  --fg: #ededed;
+  --muted: #9a9a9a;
+  --faint: #5c5c5c;
+  --rule: #1f1f1f;
+  --code-bg: #181818;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  /* Reserve the scrollbar space on every page so short pages do not shift sideways. */
+  scrollbar-gutter: stable;
+}
+
+/* Theme change: the new theme grows as a circle from the toggle button. */
+
+::view-transition-old(theme-switch),
+::view-transition-new(theme-switch) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(theme-switch) {
+  z-index: 0;
+}
+
+::view-transition-new(theme-switch) {
+  z-index: 1;
+  animation: blog-theme-reveal 0.44s ease-in-out forwards;
+}
+
+@keyframes blog-theme-reveal {
+  from {
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+    opacity: 0.7;
+  }
+  to {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    opacity: 1;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+.site,
+.site * {
+  box-sizing: border-box;
+}
+.site {
+  display: grid;
+  grid-template-columns: minmax(245px, 17rem) minmax(0, 44rem);
+  justify-content: space-between;
+  gap: clamp(3rem, 7vw, 6rem);
+  width: min(88%, 67rem);
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 8rem) 0 5rem;
+  align-items: start;
+}
+.site a {
+  color: inherit;
+  text-decoration: none;
+}
+.site a:hover,
+.site button:hover {
+  color: var(--fg);
+}
+.site :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.profile {
+  position: sticky;
+  top: 4rem;
+}
+.identity {
+  display: block;
+  width: fit-content;
+  font-size: 30px;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+  line-height: 1.24;
+}
+.identity img {
+  display: block;
+  border-radius: 50%;
+  margin-bottom: 22px;
+  object-fit: cover;
+}
+.profile p {
+  color: var(--muted);
+  margin: 10px 0 20px;
+}
+.profile nav,
+.sections nav,
+.page-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.profile nav {
+  max-width: 245px;
+}
+.profile nav a,
+.page-end a,
+.entry h2 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+}
+.profile nav a:hover,
+.page-end a:hover,
+.entry h2 a:hover {
+  text-decoration-color: currentColor;
+}
+.profile nav span,
+.entry a span {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+.sections {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+  margin-bottom: 30px;
+}
+.sections nav {
+  gap: 6px clamp(16px, 2vw, 28px);
+  color: var(--muted);
+}
+.sections [aria-current] {
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.theme-switch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  margin-right: -8px;
+  border-radius: 50%;
+}
+.theme-switch:hover {
+  background: var(--code-bg);
+}
+.theme-switch svg {
+  width: 20px;
+  height: 20px;
+}
+.dark .theme-switch svg {
+  transform: rotate(180deg);
+}
+.page-end {
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .site {
+    display: block;
+    max-width: 44rem;
+    padding: 2.5rem 0 4rem;
+  }
+  .profile {
+    position: static;
+    margin-bottom: 2.5rem;
+  }
+  .identity {
+    font-size: 26px;
+  }
+  .identity img {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+  }
+  .profile nav {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .site {
+    width: 90%;
+    padding-top: 2rem;
+  }
+  .sections nav {
+    gap: 6px 3vw;
+    font-size: 14px;
+  }
+  .profile nav {
+    font-size: 14px;
+    gap: 6px 13px;
+  }
+  .sections {
+    gap: 4px;
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .sections nav {
+    font-size: 13px;
+    gap: 5px 8px;
+  }
+  .theme-switch {
+    width: 30px;
+  }
+}

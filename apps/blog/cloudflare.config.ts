@@ -16,6 +16,11 @@ export default defineConfig({
       },
     },
     domains: ["blog.skakatur.dev"],
+    // Keep the CMS, preview and authentication endpoints on the blog host.
+    triggers: [
+      { type: "fetch", pattern: "skakatur.dev/writing/*", zone: "skakatur.dev" },
+      { type: "fetch", pattern: "skakatur.dev/_emdash/api/media/file/*", zone: "skakatur.dev" },
+    ],
     env: {
       DB: bindings.d1({
         name: "sk-blog-v2",

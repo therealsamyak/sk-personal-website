@@ -3,7 +3,10 @@ import { getSiteSettings } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { ClientRouter } from "astro:transitions";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import { Profile, SectionNav } from "@sk/site";
+import { siteOrigin } from "@sk/site/profile";
+import { themeInit } from "@sk/site/theme";
+import "@sk/site/styles.css";
 import UmamiAnalytics from "../components/UmamiAnalytics.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import "../styles/blog.css";
@@ -36,6 +39,9 @@ const {
 	author,
 	content,
 } = Astro.props;
+const home = import.meta.env.DEV
+    ? import.meta.env.PUBLIC_WEB_ORIGIN || "https://web.localhost"
+    : Astro.url.hostname === "blog.skakatur.dev" ? siteOrigin : "";
 const isLoggedIn = !!Astro.locals.user;
 const { siteTitle, siteFavicon } = resolveBlogSiteIdentity(await getSiteSettings());
 // If title already includes site title (from getSeoMeta), use as-is
@@ -65,44 +71,34 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-		{siteFavicon && <link rel="icon" href={siteFavicon} />}
+		<link rel="icon" href={siteFavicon || home + "/pfp.jpeg"} />
 		<EmDashHead page={pageCtx} />
 		<ClientRouter />
-		<script is:inline>
-			// Apply the stored theme, or the system preference, before the first paint and after each page swap.
-			(function () {
-				var applyBlogTheme = function () {
-					var match = document.cookie.match(/(?:^|; )theme=(dark|light)/);
-					var dark = match ? match[1] === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-					document.documentElement.classList.toggle("dark", dark);
-				};
-				applyBlogTheme();
-				document.addEventListener("astro:after-swap", applyBlogTheme);
-			})();
+		<link rel="alternate" type="application/rss+xml" href="/writing/rss.xml" />
+		<script is:inline data-astro-rerun set:html={themeInit} />
+		<script>
+			import { toggleTheme } from "@sk/site/theme";
+			document.addEventListener("astro:page-load", () => {
+				const button = document.querySelector<HTMLButtonElement>(".theme-switch");
+				button?.addEventListener("click", () => toggleTheme(button));
+			});
 		</script>
 	</head>
 	<body class="blog">
 		<EmDashBodyStart page={pageCtx} />
-
-		<header class="blog-header">
-			<a href="/" class="blog-name">{siteTitle}</a>
-			<nav class="blog-nav">
-				<a href="/">Writing</a>
-				<a href="/about">About</a>
-				<a href="/rss.xml">RSS</a>
-				<a href="/privacy">Privacy</a>
-				{isLoggedIn && <a href="/_emdash/admin" data-astro-reload>Admin</a>}
-				<ThemeToggle />
-			</nav>
-		</header>
-
-		<main>
-			<slot />
-		</main>
-
-
+		<div class="site">
+			<Profile home={home} />
+			<div>
+				<SectionNav path="/writing/" home={home} />
+				<main><slot /></main>
+				<footer class="page-end">
+					<a href="/writing/rss.xml" data-astro-reload>RSS</a>
+					<a href={home + "/privacy"} data-astro-reload>Privacy</a>
+					{isLoggedIn && <a href="/_emdash/admin" data-astro-reload>Admin</a>}
+				</footer>
+			</div>
+		</div>
 		<EmDashBodyEnd page={pageCtx} />
-
 		<UmamiAnalytics />
 	</body>
 </html>

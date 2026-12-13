@@ -9,7 +9,7 @@ import type { z } from "zod"
 import { submitContactForm } from "@/lib/resend/actions"
 import { clientContactFormSchema } from "@/lib/resend/validation"
 import { Button } from "@/ui/button"
-import { Card } from "@/ui/card"
+
 import { Field, FieldError, FieldLabel } from "@/ui/field"
 import { Input } from "@/ui/input"
 import { Textarea } from "@/ui/textarea"
@@ -25,26 +25,6 @@ declare global {
 }
 
 type ContactFormStatus = "idle" | "submitting" | "success" | "error"
-
-function ContactLoadingIndicator() {
-  const [dotCount, setDotCount] = useState(1)
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => setDotCount((count) => (count % 3) + 1), 400)
-    return () => window.clearInterval(intervalId)
-  }, [])
-
-  return (
-    <div
-      aria-live="polite"
-      className="loading-appear [grid-area:1/1] flex min-h-[300px] items-center justify-center"
-    >
-      <p className="text-muted-foreground text-sm">
-        Loading<span aria-hidden="true">{".".repeat(dotCount)}</span>
-      </p>
-    </div>
-  )
-}
 
 // Render the contact form and report the server submission result.
 export const ContactForm = () => {
@@ -71,6 +51,7 @@ export const ContactForm = () => {
     widgetIdRef.current = window.turnstile.render(container, {
       sitekey: siteKey,
       theme: "auto",
+      size: "flexible",
       callback: (token: string) => setTurnstileToken(token),
       "expired-callback": () => setTurnstileToken(null),
       "error-callback": () => setTurnstileToken(null),
@@ -118,126 +99,66 @@ export const ContactForm = () => {
         strategy="afterInteractive"
         onReady={renderTurnstileWidget}
       />
-      <svg
-        style={{
-          position: "absolute",
-          width: 0,
-          height: 0,
-          overflow: "hidden",
-        }}
-        aria-hidden="true"
-      >
-        <defs>
-          <filter id="scannerGlow" colorInterpolationFilters="linearRGB">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur16" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur8" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur4" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur2" />
-            <feMerge>
-              <feMergeNode in="blur16" />
-              <feMergeNode in="blur8" />
-              <feMergeNode in="blur4" />
-              <feMergeNode in="blur2" />
-            </feMerge>
-            <feBlend in="SourceGraphic" mode="screen" />
-          </filter>
-        </defs>
-      </svg>
-      <Card className="p-6 relative overflow-hidden">
-        <div
-          aria-live="polite"
-          className="flex min-h-[300px] flex-col items-center justify-center gap-4"
-          style={{ display: status === "success" ? "flex" : "none" }}
-        >
-          <CircleCheck className="size-12 text-green-600 dark:text-green-400" />
-          <p className="text-center text-green-600 dark:text-green-400">
-            Thanks for your message! I&apos;ll get back to you soon.
-          </p>
-        </div>
+      {status === "success" && (
+        <output className="flex items-center gap-2">
+          <CircleCheck size={20} />
+          Thanks for your message! I’ll get back to you soon.
+        </output>
+      )}
+      {status === "error" && (
+        <p role="alert" className="flex items-center gap-2">
+          <CircleX size={20} />
+          Something went wrong. Refresh the page and try again.
+        </p>
+      )}
+      {(status === "idle" || status === "submitting") && (
+        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <Controller
+            name="name"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <Input {...field} id="name" aria-invalid={fieldState.invalid} />
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+          <Controller
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input {...field} id="email" type="email" aria-invalid={fieldState.invalid} />
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+          <Controller
+            name="message"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="message">Message</FieldLabel>
+                <Textarea {...field} id="message" aria-invalid={fieldState.invalid} />
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
 
-        <div
-          role="alert"
-          className="flex min-h-[300px] flex-col items-center justify-center gap-4"
-          style={{ display: status === "error" ? "flex" : "none" }}
-        >
-          <CircleX className="size-12 text-red-600 dark:text-red-400" />
-          <p className="text-center text-red-600 dark:text-red-400">
-            Something went wrong. Refresh the page and try again.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: status === "success" || status === "error" ? "none" : undefined,
-          }}
-        >
-          <div style={{ display: status === "submitting" ? "grid" : undefined }}>
-            {status === "submitting" && <ContactLoadingIndicator />}
-            <div
-              className={status === "submitting" ? "form-scan-clip [grid-area:1/1]" : ""}
-              style={
-                status === "submitting"
-                  ? {
-                      backgroundColor: "var(--card)",
-                    }
-                  : undefined
-              }
-            >
-              <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
-                <Controller
-                  name="name"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="name">Name</FieldLabel>
-                      <Input {...field} id="name" aria-invalid={fieldState.invalid} />
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                    </Field>
-                  )}
-                />
-                <Controller
-                  name="email"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="email">Email</FieldLabel>
-                      <Input {...field} id="email" type="email" aria-invalid={fieldState.invalid} />
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                    </Field>
-                  )}
-                />
-                <Controller
-                  name="message"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="message">Message</FieldLabel>
-                      <Textarea {...field} id="message" aria-invalid={fieldState.invalid} />
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                    </Field>
-                  )}
-                />
-                {/* turnstile */}
-                <div className="flex justify-center">
-                  <div ref={turnstileRef} id="turnstile-container" />
-                </div>
-                <Button
-                  type="submit"
-                  className="w-full"
-                  disabled={status !== "idle" || !isFormValid || !turnstileToken}
-                >
-                  {status === "submitting" ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
+          <div className="flex justify-center">
+            <div className="w-full" ref={turnstileRef} id="turnstile-container" />
           </div>
-        </div>
-        {status === "submitting" && (
-          <div className="scanner-overlay">
-            <div className="scanner-line" />
-          </div>
-        )}
-      </Card>
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={status !== "idle" || !isFormValid || !turnstileToken}
+          >
+            {status === "submitting" ? "Sending..." : "Send Message"}
+          </Button>
+        </form>
+      )}
     </>
   )
 }

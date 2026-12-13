@@ -5,11 +5,11 @@ export function PrivacyPolicyView() {
   return (
     <article data-privacy-policy className="w-full">
       <h1>Privacy</h1>
-      <p className="text-sm text-muted-foreground">Last updated November 14, 2026.</p>
+      <p className="text-sm text-muted-foreground">Last updated December 13, 2026.</p>
       <p>
-        We respect your privacy. Your preferences are stored locally in your browser using Local
-        Storage. This means your preferences do not sync between devices. We do not track you across
-        websites, and we do not collect names or email addresses through our analytics.
+        We respect your privacy. Your preferences are stored locally in your browser using a
+        first-party cookie. This means your preferences do not sync between devices. We do not track
+        you across websites, and we do not collect names or email addresses through our analytics.
       </p>
       <p>
         This website is hosted on Cloudflare Workers, which may process limited technical data for
@@ -21,8 +21,8 @@ export function PrivacyPolicyView() {
       <h2>Data we collect</h2>
       <p>
         This website does not use tracking cookies. Your theme preference is stored locally in your
-        browser using Local Storage. We do not send names, email addresses, or form contents to
-        Umami. However, we use a script provided by Umami for usage statistics.
+        browser using a first-party cookie. We do not send names, email addresses, or form contents
+        to Umami. However, we use a script provided by Umami for usage statistics.
       </p>
       <p>
         If you use the contact form, Cloudflare Turnstile checks for abuse and{" "}

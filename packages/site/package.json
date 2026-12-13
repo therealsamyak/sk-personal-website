@@ -1,0 +1,17 @@
+{
+  "name": "@sk/site",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./styles.css": "./styles.css",
+    "./theme": "./theme.ts",
+    "./profile": "./profile.ts"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}

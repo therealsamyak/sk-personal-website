@@ -1,3 +1,4 @@
 ---
-return Astro.redirect("/", 301)
+import { publicLink } from "../../utils/redirects"
+return Astro.redirect(publicLink(Astro.url, "/writing/"),301)
 ---

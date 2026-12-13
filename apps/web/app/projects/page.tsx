@@ -1,11 +1,22 @@
-import type { Metadata } from "next"
+import { projects } from "@/config/projects"
 
-export const metadata: Metadata = {
-  title: "Projects | Samyak Kakatur",
-  description: "A showcase of my projects and open-source contributions.",
+export const metadata = { title: "Projects" }
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <h1 className="sr-only">Projects</h1>
+      {projects.map((project) => (
+        <article key={project.link} className="entry">
+          <h2>
+            <a href={project.link}>
+              {project.title} <span aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <p>{project.description}</p>
+          <small>{project.tags.join(" · ")}</small>
+        </article>
+      ))}
+    </>
+  )
 }
-import { ProjectsSection } from "@/components/ProjectsSection"
-
-const ProjectsPage = () => <ProjectsSection />
-
-export default ProjectsPage

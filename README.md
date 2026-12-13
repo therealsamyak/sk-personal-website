@@ -87,3 +87,13 @@ pnpm run cf-deploy-blog
 ```
 
 Ensure environment variables / secrets are set via the Cloudflare Dashboard under **Compute** --> **Workers & Pages** --> **(Worker Name)** --> **Settings** --> **Variables and Secrets**.
+
+## Shared portfolio and writing
+
+The portfolio serves Experience at `/`, followed by `/projects` and `/education`. The shared profile, navigation, theme and styles live in `packages/site`. Both frameworks render this package. Links across Workers use normal browser navigation. A first-party theme cookie covers both apps on the same host and replaces the portfolio's previous local storage preference.
+
+The blog Worker serves `/writing/`, posts, RSS, generated assets and image transforms under that prefix. Its only other public route on the portfolio domain is the EmDash media file endpoint. The portfolio redirects bare `/writing` to `/writing/`. The original blog hostname continues to serve EmDash administration, previews and Access authentication. Old public index, post and feed URLs redirect to the portfolio.
+
+For development without Portless, set the two origin overrides in the apps' example environment files in their respective `.env.development` files, then run `pnpm --filter web dev:app` and `pnpm --filter blog dev:app` separately. Use localhost for both so theme cookies carry across ports. Local EmDash uses simulated storage. An empty collection shows “No posts yet.”
+
+Before production rollout, include `packages/site/*` in both Workers Builds watch lists. Deploy the blog routes before linking to Writing from the portfolio. Check that CMS Access remains scoped to the blog host. Verify a post, its media, the RSS feed, and old links after switching routes.

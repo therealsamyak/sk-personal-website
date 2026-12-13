@@ -1,83 +1,42 @@
+import { Profile } from "@sk/site"
+import { name, siteOrigin } from "@sk/site/profile"
+import { themeInit } from "@sk/site/theme"
+import { Suspense, type ReactNode } from "react"
 import type { Metadata } from "next"
-import Script from "next/script"
-import { Footer } from "@/components/Footer"
-import { Header } from "@/components/Header"
-import { ThemeProvider } from "@/components/ThemeProvider"
+import Link from "next/link"
+import { Navigation } from "@/components/Navigation"
 import { UmamiAnalytics } from "@/components/UmamiAnalytics/UmamiAnalytics"
 import "./globals.css"
-import "./font-subsets.css"
-import { Suspense, ViewTransition, type ReactNode } from "react"
 
 export const metadata: Metadata = {
-  title: "SK - Software Engineer",
-  description: "Portfolio showcasing projects and skills",
-  icons: {
-    icon: "/pfp.jpeg",
-  },
-  openGraph: {
-    title: "SK - Software Engineer",
-    description: "Portfolio showcasing projects and skills",
-    url: "https://skakatur.dev",
-    images: [
-      {
-        url: "https://skakatur.dev/pfp.jpeg",
-        width: 748,
-        height: 748,
-        alt: "SK - Software Engineer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SK - Software Engineer",
-    description: "Portfolio showcasing projects and skills",
-    images: [
-      {
-        url: "https://skakatur.dev/pfp.jpeg",
-        width: 748,
-        height: 748,
-        alt: "SK - Software Engineer",
-      },
-    ],
-  },
+  title: { default: name, template: "%s — " + name },
+  description: "Full-stack and embedded software engineer.",
+  icons: { icon: "/pfp.jpeg" },
+  openGraph: { siteName: name, images: [siteOrigin + "/pfp.jpeg"] },
+  twitter: { card: "summary", images: [siteOrigin + "/pfp.jpeg"] },
 }
 
-const RootLayout = ({ children }: { children: ReactNode }) => {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          rel="preload"
-          href="/fonts/web-jetbrains-core.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <Script id="theme-script" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem("theme");if(!t||t==="system"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.classList.add(t);document.documentElement.style.colorScheme=t}catch(e){}})()`}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body className="min-h-dvh min-w-[300px] bg-background font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ViewTransition name="page" default="none" update="auto">
-            <div className="flex min-h-dvh flex-col bg-background">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
-          </ViewTransition>
-          <Suspense fallback={null}>
-            <UmamiAnalytics />
-          </Suspense>
-        </ThemeProvider>
+      <body>
+        <div className="site">
+          <Profile />
+          <div>
+            <Navigation />
+            <main>{children}</main>
+            <footer className="page-end">
+              <Link href="/privacy">Privacy</Link>
+            </footer>
+          </div>
+        </div>
+        <Suspense fallback={null}>
+          <UmamiAnalytics />
+        </Suspense>
       </body>
     </html>
   )
 }
-
-export default RootLayout

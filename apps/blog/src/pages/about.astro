@@ -1,4 +1,5 @@
 ---
+import { siteOrigin, profileLinks } from "@sk/site/profile"
 import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../layouts/Base.astro";
@@ -9,11 +10,9 @@ Astro.cache.set(cacheHint);
 
 /** Public profile links listed under the About text. */
 const aboutLinks = [
-	{ label: "Website", href: "https://skakatur.dev" },
-	{ label: "GitHub", href: "https://github.com/therealsamyak" },
-	{ label: "LinkedIn", href: "https://linkedin.com/in/samyakkakatur" },
-	{ label: "X", href: "https://x.com/skakatur_dev" },
-	{ label: "RSS", href: "/rss.xml" },
+  { label: "Website", href: siteOrigin },
+  ...profileLinks.map(([label, href]) => ({ label, href })),
+  { label: "RSS", href: "/writing/rss.xml" },
 ];
 ---
 

@@ -1,75 +1,3 @@
-/* Blog design: quiet sans-serif, posts grouped by year, light and dark themes. */
-
-:root {
-  --bg: #fcfcfc;
-  --fg: #171717;
-  --muted: #737373;
-  --faint: #a3a3a3;
-  --rule: #ececec;
-  --code-bg: #f3f3f3;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  color-scheme: light;
-}
-
-html.dark {
-  --bg: #0e0e0e;
-  --fg: #ededed;
-  --muted: #9a9a9a;
-  --faint: #5c5c5c;
-  --rule: #1f1f1f;
-  --code-bg: #181818;
-  color-scheme: dark;
-}
-
-html {
-  background: var(--bg);
-  /* Reserve the scrollbar space on every page so short pages do not shift sideways. */
-  scrollbar-gutter: stable;
-}
-
-body {
-  margin: 0 auto;
-  max-width: 44rem;
-  padding: 4rem 1.5rem 6rem;
-  color: var(--fg);
-  font: 15px/1.6 var(--font-sans);
-  overflow-wrap: anywhere;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Header */
-
-.blog-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.blog-name {
-  font-weight: 500;
-}
-
-.blog-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem clamp(0.625rem, 3vw, 1.25rem);
-  color: var(--muted);
-}
-
-.blog-nav a:hover {
-  color: var(--fg);
-}
-
 /* Underlined links: post titles, About links, and body text */
 
 .blog-titles a,
@@ -126,8 +54,6 @@ a {
 
 .blog-empty {
   margin: 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
   color: var(--muted);
 }
 
@@ -282,30 +208,18 @@ body.blog .blog-body .emdash-code code {
   line-height: 1.55;
 }
 
-/* Theme change: the new theme grows as a circle from the toggle button. */
-
-::view-transition-old(theme-switch),
-::view-transition-new(theme-switch) {
-  animation: none;
-  mix-blend-mode: normal;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-
-::view-transition-old(theme-switch) {
-  z-index: 0;
+.blog-year:first-of-type {
+  border-top: 0;
 }
-
-::view-transition-new(theme-switch) {
-  z-index: 1;
-  animation: blog-theme-reveal 0.44s ease-in-out forwards;
-}
-
-@keyframes blog-theme-reveal {
-  from {
-    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
-    opacity: 0.7;
-  }
-  to {
-    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-    opacity: 1;
-  }
+.blog-titles time,
+.blog-year h2,
+.blog-pager small {
+  color: var(--muted);
 }

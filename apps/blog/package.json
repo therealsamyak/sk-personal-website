@@ -21,6 +21,7 @@
     "@astrojs/react": "^7.1.9",
     "@emdash-cms/cloudflare": "1.7.0",
     "@emdash-cms/plugin-forms": "^0.2.15",
+    "@sk/site": "workspace:*",
     "astro": "^7.4.14",
     "emdash": "1.7.0",
     "react": "^19.3.1",

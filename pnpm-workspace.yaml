@@ -1,5 +1,6 @@
 packages:
   - apps/*
+  - packages/*
 
 catalog:
   cf: 1.0.0-rc.7
