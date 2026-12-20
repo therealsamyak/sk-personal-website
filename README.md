@@ -87,3 +87,7 @@ pnpm run cf-deploy-blog
 ```
 
 Ensure environment variables / secrets are set via the Cloudflare Dashboard under **Compute** --> **Workers & Pages** --> **(Worker Name)** --> **Settings** --> **Variables and Secrets**.
+
+## License
+
+Copyright (C) 2025 Sam K. (therealsamyak). Licensed under the GNU Affero General Public License v3.0 or later. See [LICENSE](LICENSE).
